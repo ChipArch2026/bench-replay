@@ -1,0 +1,13 @@
+{
+  "title": "上电启动与双节点响应",
+  "units": {"vin_v": "V", "vout_v": "V", "monitor_v": "V"},
+  "stimuli": [{"signal": "vin_v", "kind": "voltage", "nodes": ["in", "0"], "slot": "INPUT"}],
+  "outputs": {"vout_v": "out", "monitor_v": "monitor"},
+  "markers": {"input_half": {"signal": "vin_v", "threshold": 0.6}, "tail": {"time_s": 0.000035}},
+  "align": "input_half",
+  "measurements": {
+    "startup_delay": {"type": "edge_delay", "signal": "vout_v", "threshold": 0.9, "window": ["input_half", "tail"], "limits": {"max": 0.000006}},
+    "monitor_delay": {"type": "edge_delay", "signal": "monitor_v", "threshold": 0.5, "window": ["input_half", "tail"]},
+    "output_max": {"type": "max", "signal": "vout_v", "limits": {"max": 1.21}}
+  }
+}

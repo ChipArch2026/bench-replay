@@ -1,0 +1,8 @@
+simulator lang=spectre
+global 0
+@@SUPPLY@@
+@@LOAD@@
+Rout (supply out) resistor r=0.28
+Cout (out 0) capacitor c=10u
+tran1 tran stop=@@STOP_S@@ maxstep=0.05u
+save out

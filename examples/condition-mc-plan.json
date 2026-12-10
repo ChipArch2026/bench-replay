@@ -1,0 +1,11 @@
+{
+  "name": "固定随机种子的 Monte Carlo",
+  "netlist": "condition-mc.scs",
+  "conditions": {"variation": "process", "distribution": "Gaussian resistor ratio"},
+  "parameters": {"SEED": 23, "SAMPLES": 4},
+  "native_results": [
+    "mc1.process.mcdata", "mc1.process.mcparam",
+    "mc1_separate/mc1-001/mc1_response.dc", "mc1_separate/mc1-002/mc1_response.dc",
+    "mc1_separate/mc1-003/mc1_response.dc", "mc1_separate/mc1-004/mc1_response.dc"
+  ]
+}

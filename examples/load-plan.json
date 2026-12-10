@@ -1,0 +1,18 @@
+{
+  "title": "单次负载瞬态",
+  "units": {"load_a": "A", "out_v": "V"},
+  "stimuli": [{"signal": "load_a", "kind": "current", "nodes": ["out", "0"], "slot": "LOAD_ISOURCE"}],
+  "outputs": {"out_v": "out"},
+  "markers": {
+    "start": {"time_s": 0},
+    "load_on": {"signal": "load_a", "threshold": 0.055},
+    "load_off": {"signal": "load_a", "threshold": 0.055, "edge": "falling"},
+    "tail": {"time_s": 0.00009}
+  },
+  "align": "load_on",
+  "measurements": {
+    "droop": {"type": "droop", "signal": "out_v", "window": ["load_on", "load_off"], "baseline": ["start", "load_on"], "limits": {"max": 0.025}},
+    "overshoot": {"type": "overshoot", "signal": "out_v", "window": ["load_off", "tail"], "baseline": ["start", "load_on"]},
+    "recovery": {"type": "settling_time", "signal": "out_v", "window": ["load_off", "tail"], "baseline": ["start", "load_on"], "band": 0.002, "dwell_s": 0.000004}
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "50 Ω 双端口 S 参数",
+  "netlist": "condition-rf.scs",
+  "conditions": {"port_impedance_ohm": 50, "frequency_hz": [1000000, 100000000]},
+  "native_results": ["network.sp"],
+  "generated_files": ["network.s2p"],
+  "measurements": {
+    "s21_1mhz": {
+      "result": "network.sp", "axis": "freq", "signal": "s21", "component": "db20",
+      "type": "at", "at": 1000000, "unit": "dB", "limits": {"min": -1}
+    }
+  }
+}

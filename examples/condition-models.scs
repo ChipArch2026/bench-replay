@@ -1,0 +1,8 @@
+library bench_conditions
+section nominal
+parameters resistance_scale=1
+endsection nominal
+section high_r
+parameters resistance_scale=1.2
+endsection high_r
+endlibrary bench_conditions

@@ -1,0 +1,26 @@
+// Bench Replay educational PMOS LDO. Generic MOS1 models.
+simulator lang=spectre
+global 0
+
+model NDEMO mos1 type=n vto=0.42 kp=180u lambda=0.035
+model PDEMO mos1 type=p vto=-0.32 kp=70u lambda=0.040
+subckt ldo_core vin vref vbias vout vss
+    MDIFF1 (mirror vout tail vss) NDEMO w=4u l=1u
+    MDIFF2 (gate vref tail vss) NDEMO w=4u l=1u
+    MTAIL (tail vbias vss vss) NDEMO w=1u l=2u
+    MMIR1 (mirror mirror vin vin) PDEMO w=2u l=1u
+    MMIR2 (gate mirror vin vin) PDEMO w=2u l=1u
+    MPASS (vout gate vin vin) PDEMO w=2.7u l=1u
+    CCOMP (gate vout) capacitor c=7p
+ends ldo_core
+
+@@INPUT@@
+@@LOAD@@
+VREF (vref 0) vsource type=pwl wave=[0 0 4u 0 8u 0.85 40u 0.85]
+VBIAS (vbias 0) vsource type=pwl wave=[0 0 4u 0 8u 0.53 40u 0.53]
+COUT (vout 0) capacitor c=45p
+XLDO (vin vref vbias vout 0) ldo_core
+
+simulatorOptions options temp=27 tnom=27 reltol=1e-5
+tran1 tran stop=@@STOP_S@@ maxstep=10n errpreset=conservative
+save vin vout

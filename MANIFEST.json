@@ -1,0 +1,58 @@
+{
+  "name": "Bench Replay",
+  "version": "0.8.1-preview.1",
+  "python_min": "3.9",
+  "offline_python_dependencies": [],
+  "replay": {
+    "validated": "Cadence Spectre 25.1.0.054 on Rocky Linux 9 WSL",
+    "license": "provided by user"
+  },
+  "examples": {
+    "offline_repeated": {
+      "samples": 701,
+      "pulse_count": 3
+    },
+    "ldo_replay": {
+      "source": "synthetic",
+      "samples": 83,
+      "vout_min_v_approx": 0.799,
+      "droop_mv_approx": 48
+    }
+  },
+  "files": {
+    "LICENSE": "c0c2f30dd8bc5d65f1f6c6e9936ddee9c7ad8ae4d85bfa460f8d8ca1a3a4c841",
+    "README.md": "b49dcb891f5e60258d84958b1f6edca5d35c104f24ce2f1255d7c236b6ef0231",
+    "bench_cases.py": "5874cfa758dd4d60d03a0b8c7a0c33abf18837931bf24b3a9d505f9a7e0455c1",
+    "bench_compare.py": "deabdd205d8d317aaa3c0d461a090616c249ebee712c54c10ad8d7d77a66e312",
+    "bench_devices.py": "6389e47f26c2907950c1cf3d7e318775bb9337de22e1b979892bea644339650e",
+    "bench_drivers.py": "76722d5bf849eb30e67bbba18fed0e05dc021f9f29771990c4acc408d338e705",
+    "bench_io.py": "6de11012244a6832f6c64b29e25269d220bf856aee6871edfb763767c7da48c4",
+    "bench_measure.py": "956264640bb79800730f0e55e152cdce40890debe649616b2811270bf9a7fc56",
+    "bench_replay.py": "e4824543da117eb03e5814f22f23f72b8c464ff5d32979c28c284339a90a628b",
+    "bench_supply.py": "1a0623b15db334d2d73c2d2a413ce31172177266e263d14eb9046c16d22b4888",
+    "demo.py": "beaf46c2876007a724d0b6f5f844afa7e713cc46374d843a9f7e4e86962c07da",
+    "demo_transient.py": "c6836147b4f3e39d4b82ca77e58c8a5b23dd2ca85874d664457a696047a6c1e2",
+    "examples/condition-input.pwl": "68d711212b74fdd9bb7017b179ac43623016854f599a77c4fa7f53d30fc77c7e",
+    "examples/condition-mc-plan.json": "7f844ee735a44cd7cd1d46beeb936b0e95a67c335643e5f95efa5dd25ff8ea05",
+    "examples/condition-mc.scs": "b4f0cb5484896f78263e43bc1cd6be6f324a00153cfe622a8a9efddebc32e509",
+    "examples/condition-models.scs": "0591bd907926a753c6ef24db50a7a838d8ad32f9b3688608052f5e9904c434a9",
+    "examples/condition-rf-plan.json": "b3a31b7379eddf5464e98ad40a64c94c770070d2ad9362b7165965898e75ff0d",
+    "examples/condition-rf.scs": "efb923cb6514dd131e05c9ce558b6b2c5b20327eb946231ff194f6a8ae9cb9ef",
+    "examples/conditions-plan.json": "7d8f120ad78a7b3a9e37b7831fd697cd565b64306cae29aa3544c98c16731f0b",
+    "examples/conditions.scs": "89e6fe56bfc9829551fbf0066b4a01ee16a7a441c4a64e152fad584623c2441f",
+    "examples/ldo-csv-map.json": "fee669631e434d64d93719aeadb6a14977c02be2b611330cc956442f87ac2610",
+    "examples/ldo-input.csv": "ae3c4428d1f70eb9de435b4aa70c0415b2c6d94fc1e4c5c65cf9ea5f117351a2",
+    "examples/ldo-preview-plan.json": "d65c5299bd6ca456118171f1f62c994f9928d0e7825589b3d7260beaf94b28d9",
+    "examples/ldo-preview.scs": "651043e137aece5cb9f7299803c3fb04ed1d6847918d9b97845b97195fa8c993",
+    "examples/ldo-report.html": "4951a7f6cbfdd9e5d61c2db0d7e1472ec7e89699d71ada6e6411dbaafe68d63f",
+    "examples/load-plan.json": "f0c4c099f1263709c852daf058c9f0bb420791cb1166b48657fe9fbc9966e370",
+    "examples/rc-output-stage.scs": "acff86c41f3688d0087d7f5e5acd481f6189e47759b669e362db8452e2de4608",
+    "examples/rc-output.scs": "7ccc8d94c5defa462450b32c77c6d194d4b81c6b17d0bac82025d481d0153552",
+    "examples/repeated-plan.json": "82823a7b0d0e0a69c6af72293aea15aeb21eda0aab5c14c18e02153741d84e78",
+    "examples/repeated.scs": "3c2b20f0a363f4e3abd35c5f8f92176ecf4ee07ddee082898df391b9c7648ff7",
+    "examples/startup-plan.json": "73099c039b1a609f15c4662903c92d3ce3234f55ec861a155529a0985706e3a7",
+    "examples/startup.scs": "10f0b165b1c30c840f3b5d65e2530a44b1efceb68dec49e2f94601f02a8dd53c",
+    "report.py": "855783da5df9813dceff006eeb1c0bd06890a9f771b086a78e807084455e996a"
+  },
+  "software_license": "MIT"
+}

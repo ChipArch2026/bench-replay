@@ -1,0 +1,23 @@
+{
+  "title": "稳压芯片启动与负载阶跃（教学样例）",
+  "units": {"vin_v": "V", "load_a": "A", "vout_v": "V"},
+  "stimuli": [
+    {"signal": "vin_v", "kind": "voltage", "nodes": ["vin", "0"], "slot": "INPUT"},
+    {"signal": "load_a", "kind": "current", "nodes": ["vout", "0"], "slot": "LOAD"}
+  ],
+  "outputs": {"vin_v": "vin", "vout_v": "vout"},
+  "markers": {"load_step": {"signal": "load_a", "threshold": 0.000011}},
+  "align": "load_step",
+  "measurements": {
+    "input_final_v": {"type": "max", "signal": "vin_v", "limits": {"min": 1.19, "max": 1.21}},
+    "load_peak_a": {"type": "max", "signal": "load_a", "limits": {"min": 0.0000139, "max": 0.0000141}},
+    "output_min_under_load_v": {
+      "type": "min", "signal": "vout_v", "window": [0.000018, 0.000028],
+      "limits": {"min": 0.79, "max": 0.81}
+    },
+    "output_droop_v": {
+      "type": "droop", "signal": "vout_v", "baseline": [0.000017, 0.000018],
+      "window": [0.000018, 0.000028], "limits": {"min": 0.04, "max": 0.06}
+    }
+  }
+}

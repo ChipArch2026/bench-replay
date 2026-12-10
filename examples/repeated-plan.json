@@ -1,0 +1,20 @@
+{
+  "title": "重复脉冲与双激励",
+  "units": {"vin_v": "V", "load_a": "A", "out_v": "V"},
+  "stimuli": [
+    {"signal": "vin_v", "kind": "voltage", "nodes": ["supply", "0"], "slot": "SUPPLY"},
+    {"signal": "load_a", "kind": "current", "nodes": ["out", "0"], "slot": "LOAD"}
+  ],
+  "outputs": {"out_v": "out"},
+  "markers": {
+    "first_pulse": {"signal": "load_a", "threshold": 0.03},
+    "third_pulse": {"signal": "load_a", "threshold": 0.03, "occurrence": 3}
+  },
+  "align": "first_pulse",
+  "measurements": {
+    "pulses": {"type": "edge_count", "signal": "load_a", "threshold": 0.03, "limits": {"min": 3, "max": 3}},
+    "pulse_rate": {"type": "frequency", "signal": "load_a", "threshold": 0.03},
+    "output_pp": {"type": "peak_to_peak", "signal": "out_v", "limits": {"max": 0.08}},
+    "third_pulse_min": {"type": "min", "signal": "out_v", "window": ["third_pulse", 0.000069]}
+  }
+}

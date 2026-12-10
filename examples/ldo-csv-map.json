@@ -1,0 +1,8 @@
+{
+  "delimiter": ",",
+  "columns": {
+    "time_s": {"source": "Time (us)", "scale": 1e-6},
+    "vin_v": {"source": "Supply (mV)", "scale": 1e-3},
+    "load_a": {"source": "Load (uA)", "scale": 1e-6}
+  }
+}

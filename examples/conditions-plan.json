@@ -1,0 +1,41 @@
+{
+  "name": "输入扰动、直流、交流与噪声工况",
+  "netlist": "conditions.scs",
+  "conditions": {
+    "circuit": "RC filter with resistive load",
+    "input": "recorded or specified PWL voltage source"
+  },
+  "parameters": {
+    "MODEL_SECTION": "nominal",
+    "VIN_DC": 1.2,
+    "LOAD_OHM": 10000,
+    "TEMP_C": 27
+  },
+  "cases": {
+    "room": {},
+    "hot_heavy": {
+      "parameters": {"MODEL_SECTION": "high_r", "LOAD_OHM": 4000, "TEMP_C": 85}
+    },
+    "cold_light": {
+      "parameters": {"LOAD_OHM": 20000, "TEMP_C": -20}
+    }
+  },
+  "measurements": {
+    "dc_out": {
+      "result": "transfer.dc", "axis": "vin_dc", "signal": "out",
+      "type": "at", "at": 1.2, "unit": "V", "limits": {"min": 0.9, "max": 1.2}
+    },
+    "gain_1k": {
+      "result": "response.ac", "axis": "freq", "signal": "out",
+      "type": "at", "at": 1000, "component": "db20", "unit": "dB", "limits": {"min": -3}
+    },
+    "noise_1k": {
+      "result": "noise1.noise", "axis": "freq", "signal": "out",
+      "type": "at", "at": 1000, "unit": "V/sqrt(Hz)", "limits": {"max": 5e-9}
+    },
+    "input_dip_out_min": {
+      "result": "waveform.tran.tran", "axis": "time", "signal": "out",
+      "type": "min", "window": [0.00002, 0.000026], "unit": "V", "limits": {"min": 0.82}
+    }
+  }
+}

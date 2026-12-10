@@ -1,0 +1,7 @@
+// Demonstration power stage output impedance. Replays a positive current sink.
+simulator lang=spectre
+global 0
+include "rc-output-stage.scs"
+@@LOAD_ISOURCE@@
+tran1 tran stop=@@STOP_S@@ maxstep=0.05u
+save out

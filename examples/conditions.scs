@@ -1,0 +1,14 @@
+simulator lang=spectre
+global 0
+include "condition-models.scs" section=@@MODEL_SECTION@@
+parameters vin_dc=@@VIN_DC@@ load_r=@@LOAD_OHM@@
+settings options temp=@@TEMP_C@@
+input (in 0) vsource dc=vin_dc mag=1 type=pwl file="condition-input.pwl"
+r1 (in out) resistor r=(resistance_scale*1k)
+rload (out 0) resistor r=load_r
+c1 (out 0) capacitor c=1n
+save out
+transfer dc param=vin_dc start=0 stop=1.2 step=0.1
+response ac dec=20 start=100 stop=10M
+noise1 (out 0) noise dec=20 start=100 stop=10M iprobe=input
+waveform tran stop=50u maxstep=0.2u

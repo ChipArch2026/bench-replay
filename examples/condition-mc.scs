@@ -1,0 +1,15 @@
+simulator lang=spectre
+global 0
+parameters ratio=1
+statistics {
+    process {
+        vary ratio dist=gauss std=0.05
+    }
+}
+vin (in 0) vsource dc=1.2
+r1 (in out) resistor r=(ratio*1k)
+r2 (out 0) resistor r=1k
+save out
+mc1 montecarlo numruns=@@SAMPLES@@ seed=@@SEED@@ variations=process donominal=no saveprocessparams=yes savefamilyplots=yes savedatainseparatedir=yes {
+    response dc
+}

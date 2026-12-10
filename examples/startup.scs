@@ -1,0 +1,9 @@
+simulator lang=spectre
+global 0
+@@INPUT@@
+R1 (in out) resistor r=1k
+C1 (out 0) capacitor c=2n
+R2 (out monitor) resistor r=1e6
+R3 (monitor 0) resistor r=1e6
+tran1 tran stop=@@STOP_S@@ maxstep=0.01u errpreset=conservative
+save out monitor

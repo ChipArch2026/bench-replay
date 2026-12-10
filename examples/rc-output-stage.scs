@@ -1,0 +1,4 @@
+simulator lang=spectre
+V1 (supply 0) vsource dc=1.2
+Rout (supply out) resistor r=0.28
+Cout (out 0) capacitor c=10u
